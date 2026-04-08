@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit List View -->
+    <record id="view_todo_task_list" model="ir.ui.view">
+        <field name="name">todo.task.list.inherited</field>
+        <field name="model">todo.task</field>
+        <field name="inherit_id" ref="todo_app.view_todo_task_list"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="remark"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Inherit Form View - SIMPLER APPROACH -->
+    <record id="view_todo_task_form" model="ir.ui.view">
+        <field name="name">todo.task.form.inherited</field>
+        <field name="model">todo.task</field>
+        <field name="inherit_id" ref="todo_app.view_todo_task_form"/>
+        <field name="arch" type="xml">
+            <!-- Add after description field -->
+            <field name="description" position="after">
+                <field name="remark" placeholder="Add any remarks here..."/>
+            </field>
+        </field>
+    </record>
+</odoo>
